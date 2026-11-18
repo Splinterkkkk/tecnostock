@@ -59,14 +59,32 @@ $mostrar_menu = false;
 require __DIR__ . '/includes/header.php';
 ?>
 
-<div class="login-caja">
-    <div class="card shadow-sm">
-        <div class="card-body p-4">
-            <h1 class="h4 text-center mb-1">📦 <?= e(APP_NOMBRE) ?></h1>
-            <p class="text-center text-muted mb-4">Ingresa para administrar el inventario</p>
+<div class="acceso">
+    <section class="acceso-marca">
+        <div class="marca">
+            <?= logo(40) ?>
+            <span class="marca-nombre">Tecno<span>Stock</span></span>
+        </div>
 
+        <div>
+            <h1>Control de stock sin planillas</h1>
+            <p>Registra productos, entradas y salidas, y mira de inmediato qué hay que reponer.</p>
+            <ul class="leyenda">
+                <li><span class="tag-stock"><b>24</b><i>mín. 5</i></span>Stock normal</li>
+                <li><span class="tag-stock bajo"><b>3</b><i>mín. 10</i></span>Bajo el mínimo</li>
+                <li><span class="tag-stock apagado"><b>0</b><i>mín. 0</i></span>Desactivado</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="acceso-form">
+        <div class="caja">
+            <h2>Iniciar sesión</h2>
+            <p class="sub">Ingresa para administrar el inventario</p>
+
+            <?php mostrar_avisos(); ?>
             <?php if (!empty($errores['general'])): ?>
-                <div class="alert alert-danger"><?= e($errores['general']) ?></div>
+                <div class="aviso aviso-danger" role="alert"><?= e($errores['general']) ?></div>
             <?php endif; ?>
 
             <form method="post" action="<?= BASE_URL ?>/index.php" class="needs-validation" novalidate>
@@ -88,10 +106,10 @@ require __DIR__ . '/includes/header.php';
                     <?= bloque_error($errores, 'clave') ?>
                 </div>
 
-                <button type="submit" class="btn btn-primary w-100">Ingresar</button>
+                <button type="submit" class="btn btn-marca w-100">Ingresar</button>
             </form>
         </div>
-    </div>
+    </section>
 </div>
 
 <?php require __DIR__ . '/includes/footer.php'; ?>

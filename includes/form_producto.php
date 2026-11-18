@@ -92,7 +92,7 @@ $editando = ($modo === 'editar');
     </div>
 
     <div class="d-flex gap-2 mt-4">
-        <button type="submit" class="btn btn-primary"><?= $editando ? 'Guardar cambios' : 'Registrar producto' ?></button>
-        <a href="<?= BASE_URL ?>/productos/index.php" class="btn btn-outline-secondary">Cancelar</a>
+        <button type="submit" class="btn btn-marca"><?= $editando ? 'Guardar cambios' : 'Registrar producto' ?></button>
+        <a href="<?= BASE_URL ?>/productos/index.php" class="btn btn-linea">Cancelar</a>
     </div>
 </form>

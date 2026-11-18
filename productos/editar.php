@@ -101,9 +101,15 @@ $accion      = BASE_URL . '/productos/editar.php?id=' . $id;
 require __DIR__ . '/../includes/header.php';
 ?>
 
-<h1 class="h3 mb-3">Editar producto</h1>
-<div class="card shadow-sm"><div class="card-body">
+<header class="cabecera">
+    <h1>Editar producto</h1>
+    <div class="cabecera-acciones">
+        <a class="btn btn-linea" href="<?= BASE_URL ?>/productos/index.php">Volver al listado</a>
+    </div>
+</header>
+
+<section class="hoja hoja-form">
     <?php require __DIR__ . '/../includes/form_producto.php'; ?>
-</div></div>
+</section>
 
 <?php require __DIR__ . '/../includes/footer.php'; ?>

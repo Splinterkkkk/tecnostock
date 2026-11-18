@@ -45,15 +45,17 @@ $menu_activo = 'categorias';
 require __DIR__ . '/../includes/header.php';
 ?>
 
-<h1 class="h3 mb-3">Categorías</h1>
+<header class="cabecera">
+    <h1>Categorías</h1>
+</header>
 
 <div class="row g-4">
     <div class="col-lg-4">
-        <div class="card shadow-sm"><div class="card-body">
-            <h2 class="h5 mb-3">Nueva categoría</h2>
+        <section class="hoja hoja-form">
+            <h2>Nueva categoría</h2>
 
             <?php if (!empty($errores['general'])): ?>
-                <div class="alert alert-danger"><?= e($errores['general']) ?></div>
+                <div class="aviso aviso-danger"><?= e($errores['general']) ?></div>
             <?php endif; ?>
 
             <form method="post" action="<?= BASE_URL ?>/categorias/index.php" class="needs-validation" novalidate>
@@ -74,45 +76,45 @@ require __DIR__ . '/../includes/header.php';
                            data-regla="texto" data-etiqueta="La descripción">
                     <?= bloque_error($errores, 'descripcion') ?>
                 </div>
-                <button type="submit" class="btn btn-primary w-100">Crear categoría</button>
+                <button type="submit" class="btn btn-marca w-100">Crear categoría</button>
             </form>
-        </div></div>
+        </section>
     </div>
 
     <div class="col-lg-8">
-        <div class="card shadow-sm">
+        <div class="hoja">
             <div class="tabla-scroll">
-                <table class="table table-hover align-middle mb-0">
-                    <thead class="table-light">
+                <table class="tabla">
+                    <thead>
                         <tr>
-                            <th>Nombre</th><th>Descripción</th>
-                            <th class="text-end">Productos activos</th><th>Estado</th>
-                            <th class="text-end">Acciones</th>
+                            <th>Nombre</th>
+                            <th>Descripción</th>
+                            <th class="der">Productos activos</th>
+                            <th>Estado</th>
+                            <th class="der">Acciones</th>
                         </tr>
                     </thead>
                     <tbody>
                     <?php if (!$categorias): ?>
-                        <tr><td colspan="5" class="text-center text-muted py-4">Aún no hay categorías.</td></tr>
+                        <tr><td colspan="5" class="vacio">Aún no hay categorías.</td></tr>
                     <?php endif; ?>
                     <?php foreach ($categorias as $c): $activa = (int) $c['estado'] === 1; ?>
-                        <tr class="<?= $activa ? '' : 'fila-inactiva' ?>">
+                        <tr class="<?= $activa ? '' : 'fila-off' ?>">
                             <td><?= e($c['nombre']) ?></td>
                             <td><?= e($c['descripcion']) ?></td>
-                            <td class="text-end"><?= (int) $c['productos_activos'] ?></td>
+                            <td class="der"><?= (int) $c['productos_activos'] ?></td>
                             <td>
-                                <span class="badge text-bg-<?= $activa ? 'success' : 'secondary' ?>">
-                                    <?= $activa ? 'Activa' : 'Inactiva' ?>
-                                </span>
+                                <span class="estado <?= $activa ? '' : 'estado-off' ?>"><?= $activa ? 'Activa' : 'Inactiva' ?></span>
                             </td>
-                            <td class="text-end text-nowrap">
-                                <a class="btn btn-sm btn-outline-primary"
+                            <td class="der text-nowrap">
+                                <a class="btn btn-sm btn-linea"
                                    href="<?= BASE_URL ?>/categorias/editar.php?id=<?= (int) $c['id_categoria'] ?>">Editar</a>
                                 <form method="post" action="<?= BASE_URL ?>/categorias/estado.php" class="d-inline"
                                       <?= $activa ? 'data-confirmar="¿Desactivar la categoría «' . e($c['nombre']) . '»?"' : '' ?>>
                                     <?= csrf_campo() ?>
                                     <input type="hidden" name="id" value="<?= (int) $c['id_categoria'] ?>">
                                     <input type="hidden" name="accion" value="<?= $activa ? 'desactivar' : 'activar' ?>">
-                                    <button type="submit" class="btn btn-sm btn-outline-<?= $activa ? 'danger' : 'secondary' ?>">
+                                    <button type="submit" class="btn btn-sm <?= $activa ? 'btn-riesgo' : 'btn-linea' ?>">
                                         <?= $activa ? 'Desactivar' : 'Reactivar' ?>
                                     </button>
                                 </form>

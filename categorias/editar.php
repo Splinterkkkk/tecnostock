@@ -50,11 +50,17 @@ $menu_activo = 'categorias';
 require __DIR__ . '/../includes/header.php';
 ?>
 
-<h1 class="h3 mb-3">Editar categoría</h1>
-<div class="card shadow-sm"><div class="card-body">
+<header class="cabecera">
+    <h1>Editar categoría</h1>
+    <div class="cabecera-acciones">
+        <a class="btn btn-linea" href="<?= BASE_URL ?>/categorias/index.php">Volver al listado</a>
+    </div>
+</header>
+
+<section class="hoja hoja-form">
 
     <?php if (!empty($errores['general'])): ?>
-        <div class="alert alert-danger"><?= e($errores['general']) ?></div>
+        <div class="aviso aviso-danger"><?= e($errores['general']) ?></div>
     <?php endif; ?>
 
     <form method="post" action="<?= BASE_URL ?>/categorias/editar.php?id=<?= $id ?>" class="needs-validation" novalidate>
@@ -74,10 +80,10 @@ require __DIR__ . '/../includes/header.php';
             <?= bloque_error($errores, 'descripcion') ?>
         </div>
         <div class="d-flex gap-2">
-            <button type="submit" class="btn btn-primary">Guardar cambios</button>
-            <a href="<?= BASE_URL ?>/categorias/index.php" class="btn btn-outline-secondary">Cancelar</a>
+            <button type="submit" class="btn btn-marca">Guardar cambios</button>
+            <a href="<?= BASE_URL ?>/categorias/index.php" class="btn btn-linea">Cancelar</a>
         </div>
     </form>
-</div></div>
+</section>
 
 <?php require __DIR__ . '/../includes/footer.php'; ?>
