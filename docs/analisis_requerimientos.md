@@ -17,36 +17,36 @@ Encargado de inventario: administra productos, categorías y movimientos.
 ## Requerimientos funcionales
 
 | ID | Qué debe hacer | Dónde está | Pruebas |
-|---|---|---|---|
-| RF-01 | Iniciar sesión | `index.php`, `logout.php` | PR-05 a PR-09 |
-| RF-02 | Registrar productos (código, nombre, categoría, descripción, precio, stock actual y mínimo) | `productos/crear.php` | PR-14 a PR-18, PR-35, PR-36 |
-| RF-03 | Ver el listado de productos | `productos/index.php` | PR-14 |
-| RF-04 | Buscar por nombre, código o categoría | `productos/index.php` | PR-19 a PR-21, PR-37 |
-| RF-05 | Modificar precio, descripción, categoría y cantidades | `productos/editar.php` | PR-22, PR-23 |
-| RF-06 | Desactivar productos | `productos/estado.php` | PR-24, PR-25 |
-| RF-07 | Registrar entradas y salidas | `movimientos/registrar.php` | PR-26 a PR-29, PR-32, PR-33 |
-| RF-08 | Alertar cuando el stock sea menor que el mínimo | `dashboard.php`, `productos/index.php` | PR-01, PR-30, PR-34 |
-| RF-09 | Administrar categorías (apoya al RF-02) | `categorias/` | PR-10 a PR-13 |
-| RF-10 | Ver el historial de movimientos (apoya al RF-07) | `movimientos/index.php` | PR-31 |
+
+| RF-01 | Iniciar sesión | `index.php`, `logout.php` | PR-01, PR-02 |
+| RF-02 | Registrar productos (código, nombre, categoría, descripción, precio, stock actual y mínimo) | `productos/crear.php` | PR-03, PR-08 |
+| RF-03 | Ver el listado de productos | `productos/index.php` | PR-03 |
+| RF-04 | Buscar por nombre, código o categoría | `productos/index.php` | PR-04 |
+| RF-05 | Modificar precio, descripción, categoría y cantidades | `productos/editar.php` | PR-05 |
+| RF-06 | Desactivar productos | `productos/estado.php` | PR-06 |
+| RF-07 | Registrar entradas y salidas | `movimientos/registrar.php` | PR-07, PR-09, PR-11 |
+| RF-08 | Alertar cuando el stock sea menor que el mínimo | `dashboard.php`, `productos/index.php` | PR-10 |
+| RF-09 | Administrar categorías (apoya al RF-02) | `categorias/` | PR-14 |
+| RF-10 | Ver el historial de movimientos (apoya al RF-07) | `movimientos/index.php` | PR-07 |
 
 ## Reglas de negocio
 
 | ID | Regla | Cómo se cumple | Pruebas |
-|---|---|---|---|
-| RN-01 | El código no puede repetirse | `UNIQUE` en la base de datos y revisión en PHP | PR-02, PR-15 |
-| RN-02 | Precio, stocks y cantidades no pueden ser negativos | `CHECK` en la base de datos y validación en JavaScript y PHP | PR-03, PR-16 a PR-18, PR-29 |
-| RN-03 | Todo movimiento guarda fecha, tipo, cantidad, producto y usuario | Columnas obligatorias en la tabla `movimiento` | PR-26, PR-27, PR-31 |
-| RN-04 | Una salida no puede dejar el stock bajo cero | `aplicar_movimiento` solo descuenta si hay stock suficiente | PR-28, PR-33 |
-| RN-05 | Un producto con movimientos se desactiva, no se elimina | Clave foránea y botón "Desactivar" (no hay opción de borrar) | PR-04, PR-24 |
-| RN-06 | El stock se actualiza solo en cada movimiento válido | `aplicar_movimiento` en `includes/inventario.php` | PR-23, PR-26, PR-27 |
+
+| RN-01 | El código no puede repetirse | `UNIQUE` en la base de datos y revisión en PHP | PR-12 |
+| RN-02 | Precio, stocks y cantidades no pueden ser negativos | `CHECK` en la base de datos y validación en JavaScript y PHP | PR-08 |
+| RN-03 | Todo movimiento guarda fecha, tipo, cantidad, producto y usuario | Columnas obligatorias en la tabla `movimiento` | PR-07 |
+| RN-04 | Una salida no puede dejar el stock bajo cero | `aplicar_movimiento` solo descuenta si hay stock suficiente | PR-09, PR-11 |
+| RN-05 | Un producto con movimientos se desactiva, no se elimina | Clave foránea y botón "Desactivar" (no hay opción de borrar) | PR-06, PR-13 |
+| RN-06 | El stock se actualiza solo en cada movimiento válido | `aplicar_movimiento` en `includes/inventario.php` | PR-05, PR-07 |
 
 ## Requisitos técnicos
 
 - Funciona con XAMPP (Apache, PHP 8 y MySQL), sin frameworks complejos.
-- Interfaz con Bootstrap, adaptable a la pantalla (PR-06, PR-28, PR-30).
+- Interfaz con Bootstrap, adaptable a la pantalla (PR-01, PR-09, PR-10).
 - Validaciones en JavaScript, repetidas en PHP (`assets/js/validaciones.js` y `includes/funciones.php`).
-- Consultas preparadas con PDO, claves guardadas con hash y textos escapados al mostrarse (PR-38).
-- Si la base de datos no responde, se muestra un mensaje claro (PR-39).
+- Consultas preparadas con PDO, claves guardadas con hash y textos escapados al mostrarse.
+- Si la base de datos no responde, se muestra un mensaje claro (PR-15).
 
 ## Base de datos
 

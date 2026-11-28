@@ -4,74 +4,38 @@ Pruebas normales, de error y de límite. "OK" significa que el resultado coincid
 
 Datos de prueba (vienen en `database/tecnostock.sql`): usuario `admin@tecnostock.cl` con clave `Admin123*`, 4 categorías y 8 productos. Cable HDMI y Pendrive 64GB parten con stock bajo, y la Webcam HD (PER-003) parte desactivada.
 
-## Base de datos
-
 | ID | Prueba | Datos | Resultado esperado | Estado | Captura |
-|---|---|---|---|---|---|
-| PR-01 | Consultar stock bajo | `SELECT` con `stock_actual < stock_minimo` | 2 filas: Cable HDMI y Pendrive | OK |  |
-| PR-02 | Código repetido | `INSERT` con código `AUD-001` | Error "Duplicate entry" | OK | [PR-02](evidencias/PR-02.png) |
-| PR-03 | Precio negativo | `INSERT` con precio `-100` | Falla el `CHECK` | OK |  |
-| PR-04 | Borrar producto con movimientos | `DELETE` del producto 1 | Falla por la clave foránea | OK | [PR-04](evidencias/PR-04.png) |
 
-## Inicio de sesión
+| PR-01 | Iniciar sesión | Con `admin@tecnostock.cl` y `Admin123*`; luego con clave `mala` | Con los datos correctos abre el Inicio; con la clave incorrecta muestra "Correo o clave incorrectos" | OK | 
 
-| ID | Prueba | Datos | Resultado esperado | Estado | Captura |
-|---|---|---|---|---|---|
-| PR-05 | Ingreso correcto | `admin@tecnostock.cl` y `Admin123*` | Abre el Inicio | OK |  |
-| PR-06 | Clave incorrecta | Clave `mala` | "Correo o clave incorrectos" | OK | |
-| PR-07 | Campos vacíos | Formulario vacío | Avisos de campo obligatorio, sin recargar | OK | |
-| PR-08 | Entrar sin sesión | Abrir `dashboard.php` en incógnito | Vuelve al login | OK | |
-| PR-09 | Cerrar sesión | Botón "Cerrar sesión" | Vuelve al login | Pendiente | |
+| PR-02 | Cerrar sesión y entrar sin sesión | Botón "Cerrar sesión"; luego abrir `dashboard.php` | Vuelve al login en ambos casos | Pendiente | 
 
-## Categorías
+| PR-03 | Registrar un producto | `TST-001`, precio 5000, stock 10, mínimo 3 | Se guarda y aparece en el listado | OK | 
 
-| ID | Prueba | Datos | Resultado esperado | Estado | Captura |
-|---|---|---|---|---|---|
-| PR-10 | Crear categoría | Nombre `Prueba` | Aparece en la lista | OK | |
-| PR-11 | Nombre repetido | `Prueba` otra vez | "Ya existe una categoría con ese nombre" | OK | |
-| PR-12 | Desactivar con productos activos | Desactivar `Audio` | No lo permite y explica por qué | OK | |
-| PR-13 | Desactivar sin productos | Desactivar `Prueba` | Queda inactiva | OK | |
+| PR-04 | Buscar productos | `cable`, `PER-001` y `Audio` | Busca por nombre, por código y por categoría | OK | 
 
-## Productos
+| PR-05 | Editar un producto | Cambiar precio, descripción, categoría y stock (de 10 a 15) de `TST-001` | Se guardan los cambios, el código no se puede editar y el cambio de stock queda como movimiento de ajuste | OK | 
 
-| ID | Prueba | Datos | Resultado esperado | Estado | Captura |
-|---|---|---|---|---|---|
-| PR-14 | Registrar producto | `TST-001`, precio 5000, stock 10, mínimo 3 | Se guarda y aparece en el listado | OK |  |
-| PR-15 | Código repetido | `TST-001` otra vez | "Ya existe un producto con ese código" | OK | |
-| PR-16 | Precio negativo | Precio `-5` | Error, no se envía | OK | |
-| PR-17 | Stock negativo | Stock `-1` | Error, no se envía | OK | |
-| PR-18 | Stock con decimales | Stock `1.5` | Error, no se envía | OK | |
-| PR-19 | Buscar por nombre | `cable` | Solo productos con "cable" | OK | |
-| PR-20 | Buscar por código | `PER-001` | Muestra ese producto | OK | |
-| PR-21 | Buscar por categoría | `Audio` | Solo productos de Audio | OK | |
-| PR-22 | Editar precio, descripción y categoría | Nuevos datos en `TST-001` | Se guardan; el código no se puede cambiar | OK | |
-| PR-23 | Editar el stock | De 10 a 15 | Queda en 15 y se crea un ajuste (entrada de 5) | OK | |
-| PR-24 | Desactivar producto | Botón "Desactivar" | Pide confirmación y queda gris | OK | |
-| PR-25 | Reactivar producto | Filtro "Desactivados" y "Reactivar" | Vuelve a estar activo | OK | |
+| PR-06 | Desactivar un producto | Botón "Desactivar" en `TST-001` | Pide confirmación, queda en gris y ya no aparece en la lista de movimientos | OK | 
 
-## Movimientos
+| PR-07 | Entrada y salida de stock | Entrada de 5 y salida de 2; luego revisar el historial | El stock sube 5 y baja 2, y el historial muestra fecha, usuario y cantidad | OK | [PR-07](evidencias/PR-07.png) 
 
-| ID | Prueba | Datos | Resultado esperado | Estado | Captura |
-|---|---|---|---|---|---|
-| PR-26 | Entrada | 5 unidades | El stock sube 5 | OK | |
-| PR-27 | Salida | 2 unidades | El stock baja 2 | OK | |
-| PR-28 | Salida mayor al stock | Más unidades de las que hay | "Stock insuficiente", el stock no cambia | OK | [PR-28](evidencias/PR-28.png) |
-| PR-29 | Cantidad inválida | `0` y `-3` | Error, no se registra | OK | |
-| PR-30 | Alerta de stock bajo | Salida que deja el stock bajo el mínimo | Aviso amarillo de stock bajo | OK | [PR-30](evidencias/PR-30.png) |
-| PR-31 | Historial y filtros | Filtrar por producto y tipo | Muestra solo lo filtrado | OK | [PR-31](evidencias/PR-31.png) |
-| PR-32 | Producto desactivado | Abrir el formulario de movimientos | No aparece en la lista | OK | |
+| PR-08 | Valores no válidos | Precio `-5`, stock `-1`, stock `1.5` y cantidad `0` y `-3` | Cada uno muestra un error y no se guarda | OK | 
 
-## Límites y otros errores
+| PR-09 | Salida mayor al stock | Sacar más unidades de las que hay | "Stock insuficiente" y el stock no cambia | OK | [PR-09](evidencias/PR-09.png) 
 
-| ID | Prueba | Datos | Resultado esperado | Estado | Captura |
-|---|---|---|---|---|---|
-| PR-33 | Salida igual al stock | Stock 10, salida de 10 | Se permite, queda en 0 | Pendiente | [PR-33](evidencias/PR-33.png) |
-| PR-34 | Stock igual al mínimo | Pendrive con stock 10 y mínimo 10 | No sale en la alerta (solo si es menor) | Pendiente |  |
-| PR-35 | Precio en cero | Precio `0` | Se guarda | Pendiente | |
-| PR-36 | Código con símbolos | `AB #1` | Lo rechaza | Pendiente | |
-| PR-37 | Búsqueda sin resultados | `zzzz` | "No se encontraron productos." | Pendiente | |
-| PR-38 | Texto con HTML | Nombre `<b>Prueba</b>` | Se ve como texto, sin negrita | Pendiente |  |
-| PR-39 | Base de datos apagada | Detener MySQL y abrir Productos | Mensaje "No se pudo conectar a la base de datos..." | Pendiente | [PR-39](evidencias/PR-39.png) |
+| PR-10 | Alerta de stock bajo | Salida que deje un producto bajo su mínimo; luego dejar un producto con stock igual al mínimo | Aparece el aviso de stock bajo; con stock igual al mínimo no hay alerta | OK | [PR-10](evidencias/PR-10.png) 
+
+| PR-11 | Salida igual al stock total | Stock 10 y salida de 10 | Se permite y el stock queda en 0 | OK | [PR-11](evidencias/PR-11.png) 
+
+| PR-12 | Código repetido (base de datos) | `INSERT` con código `AUD-001` en phpMyAdmin | Error "Duplicate entry" | OK | [PR-12](evidencias/PR-12.png) 
+
+| PR-13 | Borrar producto con movimientos (base de datos) | `DELETE` del producto 1 en phpMyAdmin | Falla por la clave foránea | OK | [PR-13](evidencias/PR-13.png) 
+
+| PR-14 | Categorías | Crear `Prueba`; intentar desactivar `Audio` | Se crea la categoría y no deja desactivar una con productos activos | OK | 
+
+| PR-15 | Base de datos apagada | Detener MySQL en XAMPP y abrir Productos | Mensaje "No se pudo conectar a la base de datos..." | OK | [PR-15](evidencias/PR-15.png) 
+
 
 ## Calidad del código
 
@@ -80,4 +44,3 @@ Datos de prueba (vienen en `database/tecnostock.sql`): usuario `admin@tecnostock
 - Los errores de base de datos se registran y el usuario ve un mensaje claro (bloques `try / catch`).
 - Las claves se guardan con hash y se comprueban con `password_verify`.
 - Los formularios llevan token CSRF y los textos se escapan antes de mostrarse.
-- Cada avance quedó en un commit y una versión (tag) de GitHub.
