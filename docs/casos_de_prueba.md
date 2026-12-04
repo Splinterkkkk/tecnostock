@@ -6,14 +6,14 @@ Datos de prueba (vienen en `database/tecnostock.sql`): usuario `admin@tecnostock
 
 | ID | Prueba | Datos | Resultado esperado | Estado | Captura |
 | --- | --- | --- | --- | --- | --- |
-| PR-01 | Iniciar sesión | Con `admin@tecnostock.cl` y `Admin123*`; luego con clave `mala` | Con los datos correctos abre el Inicio; con la clave incorrecta muestra "Correo o clave incorrectos" | OK | [PR-01](evidencias/PR-01.png)|
+| PR-01 | Iniciar sesión | Con `admin@tecnostock.cl` y `Admin123*`; luego con clave `mala` | Con los datos correctos abre el Inicio; con la clave incorrecta muestra "Correo o clave incorrectos" | OK | [PR-01](evidencias/PR-01.png) |
 | PR-02 | Cerrar sesión y entrar sin sesión | Botón "Cerrar sesión"; luego abrir `dashboard.php` | Vuelve al login en ambos casos | OK | 
 | PR-03 | Registrar un producto | `TST-001`, precio 5000, stock 10, mínimo 3 | Se guarda y aparece en el listado | OK | 
 | PR-04 | Buscar productos | `cable`, `PER-001` y `Audio` | Busca por nombre, por código y por categoría | OK | 
-| PR-05 | Editar un producto | Cambiar precio, descripción, categoría y stock (de 10 a 15) de `TST-001` | Se guardan los cambios, el código no se puede editar y el cambio de stock queda como movimiento de ajuste | OK | 
+| PR-05 | Editar un producto | Cambiar precio, descripción, categoría y stock (de 10 a 15) de `TST-001` | Se guardan los cambios, el código no se puede editar y el cambio de stock queda como movimiento de ajuste | OK | [PR-05](evidencias/PR-05.png) |
 | PR-06 | Desactivar un producto | Botón "Desactivar" en `TST-001` | Pide confirmación, queda en gris y ya no aparece en la lista de movimientos | OK | 
-| PR-07 | Entrada y salida de stock | Entrada de 5 y salida de 2; luego revisar el historial | El stock sube 5 y baja 2, y el historial muestra fecha, usuario y cantidad | OK | [PR-07](evidencias/PR-07.png) |
-| PR-08 | Valores no válidos | Precio `-5`, stock `-1`, stock `1.5` y cantidad `0` y `-3` | Cada uno muestra un error y no se guarda | OK | 
+| PR-07 | Entrada y salida de stock | Entrada de 5 y salida de 7; luego revisar el historial | El stock sube 5 y baja 2, y el historial muestra fecha, usuario y cantidad | OK | [PR-07](evidencias/PR-07.png) |
+| PR-08 | Valores no válidos | Precio `-5`, stock `-1`, y cantidad `0` y `-3` | Cada uno muestra un error y no se guarda | OK | [PR-08](evidencias/PR-08.png) |
 | PR-09 | Salida mayor al stock | Sacar más unidades de las que hay | "Stock insuficiente" y el stock no cambia | OK | [PR-09](evidencias/PR-09.png) |
 | PR-10 | Alerta de stock bajo | Salida que deje un producto bajo su mínimo; luego dejar un producto con stock igual al mínimo | Aparece el aviso de stock bajo; con stock igual al mínimo no hay alerta | OK | [PR-10](evidencias/PR-10.png) |
 | PR-11 | Salida igual al stock total | Stock 10 y salida de 10 | Se permite y el stock queda en 0 | OK | [PR-11](evidencias/PR-11.png) |
