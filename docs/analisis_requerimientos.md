@@ -17,7 +17,7 @@ Encargado de inventario: administra productos, categorías y movimientos.
 ## Requerimientos funcionales
 
 | ID | Qué debe hacer | Dónde está | Pruebas |
-
+| --- | --- | --- | --- |
 | RF-01 | Iniciar sesión | `index.php`, `logout.php` | PR-01, PR-02 |
 | RF-02 | Registrar productos (código, nombre, categoría, descripción, precio, stock actual y mínimo) | `productos/crear.php` | PR-03, PR-08 |
 | RF-03 | Ver el listado de productos | `productos/index.php` | PR-03 |

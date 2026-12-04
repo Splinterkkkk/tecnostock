@@ -1,3 +1,11 @@
+CREATE DATABASE IF NOT EXISTS tecnostock CHARACTER SET utf8mb4;
+USE tecnostock;
+
+DROP TABLE IF EXISTS movimiento;
+DROP TABLE IF EXISTS producto;
+DROP TABLE IF EXISTS categoria;
+DROP TABLE IF EXISTS usuario;
+
 CREATE TABLE usuario (
     id_usuario  INT UNSIGNED NOT NULL AUTO_INCREMENT,
     nombre      VARCHAR(100) NOT NULL,
@@ -6,7 +14,7 @@ CREATE TABLE usuario (
     estado      TINYINT(1)   NOT NULL DEFAULT 1,   -- 1 = activo, 0 = inactivo
     PRIMARY KEY (id_usuario),
     UNIQUE KEY uq_usuario_correo (correo)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
 CREATE TABLE categoria (
@@ -16,7 +24,7 @@ CREATE TABLE categoria (
     estado       TINYINT(1)   NOT NULL DEFAULT 1,  -- 1 = activa, 0 = inactiva
     PRIMARY KEY (id_categoria),
     UNIQUE KEY uq_categoria_nombre (nombre)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
 CREATE TABLE producto (
@@ -39,7 +47,7 @@ CREATE TABLE producto (
     CONSTRAINT ck_producto_precio       CHECK (precio >= 0),
     CONSTRAINT ck_producto_stock_actual CHECK (stock_actual >= 0),
     CONSTRAINT ck_producto_stock_minimo CHECK (stock_minimo >= 0)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
 CREATE TABLE movimiento (
@@ -61,7 +69,7 @@ CREATE TABLE movimiento (
         FOREIGN KEY (id_usuario) REFERENCES usuario (id_usuario)
         ON UPDATE CASCADE ON DELETE RESTRICT,
     CONSTRAINT ck_movimiento_cantidad CHECK (cantidad > 0)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- DATOS DE PRUEBA
 
@@ -96,3 +104,8 @@ INSERT INTO movimiento (fecha_hora, tipo, cantidad, observacion, id_producto, id
 ('2026-11-04 11:00:00', 'ENTRADA', 10, 'Reposición',                   7, 1),
 ('2026-11-12 17:45:00', 'SALIDA',   6, 'Venta a cliente',              7, 1);
 
+INSERT INTO movimiento (fecha_hora, tipo, cantidad, observacion, id_producto, id_usuario) VALUES
+('2026-11-01 09:00:00', 'ENTRADA', 12, 'Stock inicial', 2, 1),  -- AUD-002
+('2026-11-01 09:10:00', 'ENTRADA', 40, 'Stock inicial', 4, 1),  -- CAB-002
+('2026-11-01 09:20:00', 'ENTRADA', 30, 'Stock inicial', 5, 1),  -- PER-001
+('2026-11-01 09:30:00', 'ENTRADA',  9, 'Stock inicial', 6, 1);  -- PER-002
